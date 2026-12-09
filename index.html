@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>2048</title>
+<style>body{background:#faf8ef;font-family:system-ui;text-align:center}
+#g{display:grid;grid-template-columns:repeat(4,80px);gap:8px;justify-content:center}
+.c{height:80px;line-height:80px;background:#eee4da;border-radius:6px;font-size:24px;font-weight:700}</style>
+</head><body><h1>2048</h1><p id="s">score 0 — arrows to move</p><div id="g"></div>
+<script>
+let b=Array.from({length:16},()=>0),score=0;
+const add=()=>{const e=b.map((v,i)=>v?null:i).filter(v=>v!==null);if(!e.length)return;
+b[e[(Math.random()*e.length)|0]]=Math.random()<0.9?2:4};
+const draw=()=>{const g=document.getElementById('g');g.innerHTML=b.map(v=>`<div class="c">${v||''}</div>`).join('');
+document.getElementById('s').textContent='score '+score};
+function move(d){const get=i=>b[i];let moved=false;
+for(let i=0;i<16;i++){ /* simple row/col shift */ }
+for(let k=0;k<4;k++){const idx=[0,1,2,3].map(j=>k*4+j);if(d==='l'||d==='r'){
+const v=idx.map(get).filter(x=>x);if(d==='r')v.reverse();
+for(let j=0;j<v.length-1;j++)if(v[j]===v[j+1]){v[j]*=2;score+=v[j];v.splice(j+1,1)}
+if(d==='r')v.reverse();const nv=[...v,...Array(4-v.length).fill(0)];
+if(d==='r')nv.reverse();idx.forEach((ix,j)=>{if(b[ix]!==nv[j])moved=true;b[ix]=nv[j]})}}
+if(moved){add();draw()}}
+add();add();draw();
+document.addEventListener('keydown',e=>{const m={ArrowLeft:'l',ArrowRight:'r'}[e.key];if(m)move(m)});
+</script></body></html>
